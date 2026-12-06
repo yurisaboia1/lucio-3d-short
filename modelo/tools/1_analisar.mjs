@@ -1,0 +1,8 @@
+// node tools/1_analisar.mjs <audio...>  -> fala de cada arquivo, cortes sugeridos e BPM das musicas (voice/analise.json)
+import fs from 'node:fs';import path from 'node:path';import {ff,silencios,whisper,pcm,lufs,x} from './comum.mjs';fs.mkdirSync('voice',{recursive:true});const out={};
+for(const f of process.argv.slice(2)){const d=+x('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString(),L=lufs(f);console.log(`\n== ${f}  ${d.toFixed(2)}s  ${L.i} LUFS`);
+ ff('-i',f,'-vn','-ac','1','-ar','16000','voice/an.wav');
+ // arquivo curto em wav/mp3 sem cara de fala: trata como musica
+ if(/\.(wav|mp3|flac)$/i.test(f)&&!/narr|voz|cta|fala|segu/i.test(path.basename(f))){const a=pcm(f,11025,1),H=110,n=a.length/H|0,e=[];for(let i=0;i<n;i++){let s=0;for(let k=1;k<H;k++)s+=Math.abs(a[i*H+k]-a[i*H+k-1]);e.push(Math.log(s/H+1e-3))}const o=e.map((v,i)=>Math.max(0,v-(e[i-1]??v))),Q=[];for(let l=18;l<130;l++){let s=0;for(let i=l;i<n;i++)s+=o[i]*o[i-l];Q.push([l,s/(n-l)])}const pk=Q.filter((r,i)=>r[1]>(Q[i-1]?.[1]||0)&&r[1]>(Q[i+1]?.[1]||0)).sort((p,q)=>q[1]-p[1]).slice(0,4).map(p=>Math.round(60/(p[0]*H/11025)));console.log('   musica; BPM candidatos:',pk.join(', '));out[f]={musica:true,d,bpm:pk};continue}
+ const S=silencios(f,-38,.22),P=[];let a=0;for(const[s,e]of S){if(s-a>.25)P.push([a,s]);a=e}if(d-a>.25)P.push([a,d]);const W=whisper('voice/an.wav');const T=P.map(([s,e])=>({de:+s.toFixed(2),ate:+e.toFixed(2),texto:W.filter(w=>w.e>s&&w.e<=e+.15).map(w=>w.w).join(' ')}));T.forEach(r=>console.log(`   ${r.de}-${r.ate}  ${r.texto||'(sem palavras: whisper pode ter pulado, conferir)'}`));out[f]={d,trechos:T}}
+fs.writeFileSync('voice/analise.json',JSON.stringify(out,null,1));

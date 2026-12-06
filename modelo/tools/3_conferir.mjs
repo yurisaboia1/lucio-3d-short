@@ -1,0 +1,11 @@
+// confere roteiro x textos da tela, enderecos, ritmo das cenas e tamanho dos textos ANTES de gastar tempo com render
+import fs from 'node:fs';import {R,J} from './comum.mjs';import {nm,instancias,ler} from '../src/endereco.mjs';
+const r=R(),M=J('src/mapa.json'),C=J('src/cenas.json');let er=0,av=0;const E=s=>{er++;console.log('ERRO ',s)},A=s=>{av++;console.log('aviso',s)};
+for(const b of r.blocos){if(b.musica)continue;const t=(b.textos||[]).flatMap(f=>f.L.join(' ').split(' ')).map(w=>nm(w.replace(/^[*#_~]/,''))).filter(Boolean),w=b.texto.split(/\s+/).map(nm).filter(Boolean);
+ if(t.join(' ')!==w.join(' '))E(`bloco ${b.id}: texto da tela diferente da fala\n   fala: ${w.join(' ')}\n   tela: ${t.join(' ')}`);
+ for(const f of b.textos||[]){if(f.L.length>4)A(`bloco ${b.id}: ${f.L.length} linhas, pode cobrir o rosto`);for(const k of f.L.join(' ').split(' '))if(k[0]==='*'&&k.length>8&&(f.sz??1)>.85)A(`bloco ${b.id}: "${k}" encosta nas bordas; use sz <= 0.8`)}}
+try{const I=instancias(M,r.plano,C);for(const q of I){const N=['inicio',...q.nomes,'fim'];for(let k=1;k<q.mapa.length;k++){const d=q.mapa[k][0]-q.mapa[k-1][0],u=q.mapa[k][1]-q.mapa[k-1][1];if(u<=.02)E(`cena ${q.cena}: ${N[k-1]} e ${N[k]} fora de ordem`);else if(u/d>2.4||u/d<.35)A(`cena ${q.cena}: ritmo ${(u/d).toFixed(2)}x entre ${N[k-1]} e ${N[k]}`)}const s=q.fim-q.ini;if(s<.7)A(`cena ${q.cena} dura so ${s.toFixed(2)}s`);if(s>10.5)A(`cena ${q.cena} dura ${s.toFixed(1)}s: considere dividir`)}console.log(I.map(q=>`${q.cena} ${q.ini.toFixed(2)}-${q.fim.toFixed(2)}`).join(' | '));for(const e of r.sons||[])ler(M,e.em)}catch(e){E(e.message)}
+const usa=new Set(r.plano.map(p=>p.cena));if(usa.has('seguir'))for(const i of['insta/perfil','insta/perfil_seguir'])if(!(r.imagens||[]).includes(i))E(`cena seguir precisa de "${i}" em imagens`);
+for(const i of r.imagens||[])if(!fs.existsSync('public/'+i+'.png'))E('imagem nao existe: public/'+i+'.png');for(const p of[...(r.poses||[]),...r.plano.flatMap(p=>p.op?.poses||[])])if(!fs.existsSync('public/lucio/'+p+'.png'))E('pose nao existe: '+p);
+for(const p of r.plano.flatMap(p=>p.op?.poses||[]))if(!(r.poses||[]).includes(p)&&!fs.readFileSync('src/kit.ts','utf8').includes(`'${p}'`))E(`pose ${p} precisa entrar em "poses" do roteiro`);
+console.log(`${er} erro(s), ${av} aviso(s), ${M.dur}s`);process.exit(er?1:0);

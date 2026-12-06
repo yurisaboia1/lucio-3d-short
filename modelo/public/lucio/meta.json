@@ -1,0 +1,310 @@
+{
+ "body": {
+  "A01_sentado": {
+   "w": 92,
+   "h": 146
+  },
+  "A02_notebook": {
+   "w": 103,
+   "h": 154
+  },
+  "A03_guitarra": {
+   "w": 106,
+   "h": 178
+  },
+  "A04_apontando_pro_lado": {
+   "w": 117,
+   "h": 172
+  },
+  "A05_andando": {
+   "w": 92,
+   "h": 170
+  },
+  "A05b_andando_passagem_1": {
+   "w": 67,
+   "h": 172
+  },
+  "A06_andando": {
+   "w": 94,
+   "h": 170
+  },
+  "A06b_andando_passagem_2": {
+   "w": 64,
+   "h": 172
+  },
+  "A07_correndo": {
+   "w": 122,
+   "h": 149
+  },
+  "A08_pulando": {
+   "w": 100,
+   "h": 167
+  },
+  "A09_silencio": {
+   "w": 60,
+   "h": 181
+  },
+  "A10_um_minuto": {
+   "w": 78,
+   "h": 179
+  },
+  "E01_ideia": {
+   "w": 80,
+   "h": 179
+  },
+  "E02_de_boa": {
+   "w": 116,
+   "h": 179
+  },
+  "E03_duvida": {
+   "w": 58,
+   "h": 179
+  },
+  "E04_coracao_com_as_maos": {
+   "w": 73,
+   "h": 179
+  },
+  "E05_comemorando": {
+   "w": 99,
+   "h": 179
+  },
+  "E06_aplaudindo": {
+   "w": 58,
+   "h": 179
+  },
+  "E07_braços_cruzados": {
+   "w": 58,
+   "h": 179
+  },
+  "E08_dando_tchau": {
+   "w": 82,
+   "h": 179
+  },
+  "E09_sinal_de_paz": {
+   "w": 76,
+   "h": 179
+  },
+  "E10_sentado": {
+   "w": 82,
+   "h": 176
+  },
+  "E11_musical": {
+   "w": 120,
+   "h": 183
+  },
+  "G01_guitarra_dedilhando": {
+   "w": 107,
+   "h": 178
+  },
+  "G02_guitarra_cabeca_baixa": {
+   "w": 108,
+   "h": 180
+  },
+  "G03_guitarra_sorrindo": {
+   "w": 113,
+   "h": 183
+  },
+  "G04_guitarra_olhos_fechados": {
+   "w": 112,
+   "h": 181
+  },
+  "G05_guitarra_joelho_dobrado": {
+   "w": 119,
+   "h": 179
+  },
+  "G06_guitarra_braco_erguido": {
+   "w": 112,
+   "h": 177
+  },
+  "G07_guitarra_apontando": {
+   "w": 108,
+   "h": 178
+  },
+  "G08_guitarra_rock": {
+   "w": 124,
+   "h": 181
+  },
+  "G09_guitarra_solo": {
+   "w": 118,
+   "h": 182
+  },
+  "G10_guitarra_sem_costas": {
+   "w": 90,
+   "h": 179
+  },
+  "G11_guitarra_finalizando": {
+   "w": 103,
+   "h": 182
+  },
+  "G12_guitarra_fone": {
+   "w": 107,
+   "h": 178
+  },
+  "G13_apontando_tras": {
+   "w": 103,
+   "h": 179
+  },
+  "G14_solo_b": {
+   "w": 117,
+   "h": 183
+  },
+  "G15_rock_b": {
+   "w": 124,
+   "h": 177
+  },
+  "P01_parado": {
+   "w": 67,
+   "h": 177
+  },
+  "P02_acenando": {
+   "w": 80,
+   "h": 177
+  },
+  "P03_joinha": {
+   "w": 73,
+   "h": 177
+  },
+  "P04_apontando": {
+   "w": 70,
+   "h": 177
+  },
+  "P05_bracos_cruzados": {
+   "w": 58,
+   "h": 177
+  },
+  "P06_pensando": {
+   "w": 62,
+   "h": 177
+  },
+  "P07_paz_e_amor": {
+   "w": 75,
+   "h": 177
+  },
+  "P08_comemorando": {
+   "w": 94,
+   "h": 177
+  },
+  "P09_frustrado": {
+   "w": 84,
+   "h": 177
+  },
+  "P10_bravo": {
+   "w": 75,
+   "h": 177
+  },
+  "V01_frente": {
+   "w": 67,
+   "h": 177
+  },
+  "V02_frente_direita_45": {
+   "w": 60,
+   "h": 178
+  },
+  "V03_direita_90": {
+   "w": 49,
+   "h": 176
+  },
+  "V04_trás_direita_135": {
+   "w": 58,
+   "h": 177
+  },
+  "V05_trás_180": {
+   "w": 63,
+   "h": 177
+  },
+  "V06_trás_esquerda_135": {
+   "w": 58,
+   "h": 177
+  },
+  "V07_esquerda_90": {
+   "w": 53,
+   "h": 177
+  },
+  "V08_frente_esquerda_45": {
+   "w": 58,
+   "h": 178
+  }
+ },
+ "bust": {
+  "B01_fechada": {
+   "w": 64,
+   "h": 83
+  },
+  "B02_sorriso_leve": {
+   "w": 64,
+   "h": 83
+  },
+  "B03_A": {
+   "w": 64,
+   "h": 83
+  },
+  "B04_E": {
+   "w": 64,
+   "h": 83
+  },
+  "B05_I": {
+   "w": 64,
+   "h": 83
+  },
+  "B06_O": {
+   "w": 64,
+   "h": 83
+  },
+  "B07_U": {
+   "w": 64,
+   "h": 83
+  },
+  "B08_M_B_P": {
+   "w": 64,
+   "h": 83
+  },
+  "B09_F_V": {
+   "w": 64,
+   "h": 83
+  },
+  "B10_risada": {
+   "w": 64,
+   "h": 83
+  },
+  "R01_neutro": {
+   "w": 64,
+   "h": 83
+  },
+  "R02_sorrindo": {
+   "w": 64,
+   "h": 83
+  },
+  "R06_rindo": {
+   "w": 64,
+   "h": 83
+  }
+ },
+ "eyes": [
+  {
+   "x0": 17,
+   "x1": 26,
+   "y0": 33,
+   "y1": 40
+  },
+  {
+   "x0": 36,
+   "x1": 45,
+   "y0": 33,
+   "y1": 40
+  }
+ ],
+ "bustSize": {
+  "w": 64,
+  "h": 83
+ },
+ "skin": [
+  228,
+  137,
+  82
+ ],
+ "dark": [
+  0,
+  0,
+  0
+ ]
+}

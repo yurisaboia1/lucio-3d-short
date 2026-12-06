@@ -1,0 +1,9 @@
+// CTA de anuncio: mesmo escritorio do CTA de comentario
+add(300,330,()=>{const{scene,cam}=base(45);office(scene);const d=desk(scene,1.4,0,-2.6);const L=new Lucio(.95,'#ffb877'),M=new Metro();scene.add(L,M);const mo=motes(scene,60,'#ffb877');const hs:THREE.Mesh[]=[];const cs=['#ff5a6a','#ff8a2a','#ffb347','#ffd23f','#7be05a','#4dffd0','#5bc8ff'];for(let i=0;i<24;i++){const v=new Vox();v.box(0,0,0,.14,.14,.14,cs[i%7]);const m=v.mesh({glow:1,jit:0});scene.add(m);hs.push(m)}
+ const ab=wt('absoluto',300),au=wt('aula',300),gr=wt('gratuita',300),on=wt('onde',300),se=wt('sem',300),vo=wt('também',300)-.35,pz=wt('produzir',300),cl=wt('clique',300),ve=wt('vejo',300),E=330;
+ const K:[number,Pose][]=[[300,'P02_acenando'],[ab,'A10_um_minuto'],[au,'P04_apontando'],[gr,'P08_comemorando'],[on,'E02_de_boa'],[se,'E03_duvida'],[vo,'P03_joinha'],[pz,'E05_comemorando'],[cl,'P04_apontando'],[ve,'E08_dando_tchau']];
+ return{scene,cam,up:t=>{mo(t);d.sc.set({play:t*.2,bpm:200,tracks:pr(t,vo,pz+.2)*3},t);let k=0;while(k<K.length-1&&t>=K[k+1][0])k++;const[st,p]=K[k];
+  L.pose(p,{...idle(t,st),y:(t>gr&&t<gr+.5)?Math.sin((t-gr)/.5*Math.PI)*.4:(t>pz&&t<cl)?Math.abs(Math.sin((t-pz)*7))*.3:0});
+  const z=ease(pr(t,au-.2,au+.2))*(1-ease(pr(t,se-.25,se+.1)))+ease(pr(t,cl-.2,cl+.2));L.position.set(lerp(-.6,-.15,Math.min(1,z)),0,lerp(.4,.6,Math.min(1,z)));M.position.set(lerp(1.05,1.3,Math.min(1,z)),0,.6);M.scale.setScalar(.78);M.rotation.y=-.2;M.pose({sw:swing(t),mood:t>au?'feliz':'ok',hop:t>pz?hopOf(t,3):0,hands:t>gr?.8:0});
+  hs.forEach((m,i)=>{const q=(t-pz)*.6-i*.01;m.visible=q>0&&q<1;m.position.set(Math.sin(i*2.4)*2.6*out(q),3+Math.cos(i*1.7)*2*out(q)-q*q*3,1);m.rotation.set(t*4+i,t*3,0)});
+  look(cam,lerp(.4,-.3,pr(t,300,315))+Math.min(1,z)*.1,2.6,lerp(9.8,9.2,pr(t,300,315))-Math.min(1,z)*.5,0,3.3,0);return{ap:.35,focus:9,bloom:.35,exp:.85,flash:Math.max(clamp(1-(t-300)*7),t>gr&&t<gr+.06?.3:0,t>pz&&t<pz+.06?.3:0)}}}});
